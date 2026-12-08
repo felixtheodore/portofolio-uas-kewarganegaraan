@@ -289,6 +289,7 @@ function renderProjects(filterCategory = "all", animateImmediately = false) {
       const sideClass = idx % 2 === 0 ? "reveal-left" : "reveal-right";
       const visibleClass = animateImmediately ? "visible" : "";
       const imgPath = project.image || `assets/projek-${project.id}.jpg`;
+      const hasTags = Array.isArray(project.tags) && project.tags.length > 0;
 
       return `
         <article class="project-card card ${sideClass} ${visibleClass}">
@@ -307,11 +308,15 @@ function renderProjects(filterCategory = "all", animateImmediately = false) {
               <h3 class="glitch-text">${project.title}</h3>
               <p class="glitch-text">${project.description}</p>
             </div>
-            <div class="project-footer">
-              ${project.tags
-                .map((tag) => `<span class="project-format glitch-text">${tag}</span>`)
-                .join("")}
-            </div>
+            ${
+              hasTags
+                ? `<div class="project-footer">
+                    ${project.tags
+                      .map((tag) => `<span class="project-format glitch-text">${tag}</span>`)
+                      .join("")}
+                  </div>`
+                : ""
+            }
           </div>
         </article>
       `;

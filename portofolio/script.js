@@ -127,51 +127,17 @@ const CERTIFICATES_DATA = [
 ];
 
 /* =========================================================
-   3. EFEK GLITCH / TEXT SCRAMBLE SAAT PERTAMA MASUK WEB
+   3. EFEK GLITCH / TEXT SCRAMBLE PER KATA SAAT SCROLL MASUK LAYAR
    ========================================================= */
 const GLITCH_CHARS = "!<>-_\\/[]{}—=+*^?#01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const GLITCH_SELECTOR =
+  ".glitch-text, h1, h2, h3, h4, p, .section-tag, .section-subtitle, .tech-tag, .stat-value, .stat-label, .edu-badge, .edu-period, .skill-level-badge";
 
-function scrambleTextElement(el, duration = 950) {
-  const originalText = el.textContent.trim();
-  if (!originalText) return;
-
-  if (el.dataset.scrambling === "true") return;
-  el.dataset.scrambling = "true";
-
-  const length = originalText.length;
-  const startTime = performance.now();
-
-  function update(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const revealedCount = Math.floor(progress * length);
-
-    let output = "";
-    for (let i = 0; i < length; i++) {
-      const char = originalText[i];
-      if (char === " " || char === "\n") {
-        output += char;
-      } else if (i < revealedCount) {
-        output += char;
-      } else {
-        output += GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
-      }
-    }
-
-    el.textContent = output;
-
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      el.textContent = originalText;
-      delete el.dataset.scrambling;
-    }
+function scrambleWordByWord(rootEl) {
+  if (!rootEl || rootEl.dataset.scrambling === "true" || rootEl.dataset.glitched === "true") {
+    return;
   }
 
-  requestAnimationFrame(update);
-}
-
-function scrambleNodeTree(rootEl, duration = 850) {
   const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null);
   const textNodes = [];
   let node;
@@ -186,29 +152,75 @@ function scrambleNodeTree(rootEl, duration = 850) {
   }
 
   if (textNodes.length === 0) return;
+
+  const nodeTokens = textNodes.map((item) => {
+    const parts = item.original.split(/(\s+)/);
+    return parts.map((part) => ({
+      text: part,
+      isWord: part.trim().length > 0
+    }));
+  });
+
+  const allWords = [];
+  nodeTokens.forEach((tokens) => {
+    tokens.forEach((tok) => {
+      if (tok.isWord) allWords.push(tok);
+    });
+  });
+
+  const totalWords = allWords.length;
+  if (totalWords === 0) return;
+
   rootEl.dataset.scrambling = "true";
+
+  const duration = Math.min(Math.max(totalWords * 160, 850), 3000);
   const startTime = performance.now();
 
   function update(now) {
     const elapsed = now - startTime;
     const progress = Math.min(elapsed / duration, 1);
 
-    textNodes.forEach(({ node, original }) => {
-      const len = original.length;
-      const revealed = Math.floor(progress * len);
-      let out = "";
+    const exactWordPos = progress * totalWords;
+    const fixedWordCount = Math.floor(exactWordPos);
+    const activeWordProgress = exactWordPos - fixedWordCount;
 
-      for (let i = 0; i < len; i++) {
-        const ch = original[i];
-        if (ch === " " || ch === "\n" || ch === "\t") {
-          out += ch;
-        } else if (i < revealed) {
-          out += ch;
-        } else {
-          out += GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+    let globalWordIndex = 0;
+
+    nodeTokens.forEach((tokens, nIdx) => {
+      let rebuilt = "";
+
+      tokens.forEach((tok) => {
+        if (!tok.isWord) {
+          rebuilt += tok.text;
+          return;
         }
-      }
-      node.nodeValue = out;
+
+        const wIdx = globalWordIndex++;
+        const word = tok.text;
+
+        if (wIdx < fixedWordCount) {
+          rebuilt += word;
+        } else if (wIdx === fixedWordCount) {
+          const revealedChars = Math.floor(activeWordProgress * word.length);
+          let partial = "";
+          for (let i = 0; i < word.length; i++) {
+            if (i < revealedChars) {
+              partial += word[i];
+            } else {
+              partial += GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+            }
+          }
+          rebuilt += partial;
+        } else {
+          let scrambledWord = "";
+          for (let i = 0; i < word.length; i++) {
+            scrambledWord += GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)];
+          }
+          rebuilt += scrambledWord;
+        }
+      });
+
+      textNodes[nIdx].node.nodeValue = rebuilt;
     });
 
     if (progress < 1) {
@@ -218,26 +230,46 @@ function scrambleNodeTree(rootEl, duration = 850) {
         node.nodeValue = original;
       });
       delete rootEl.dataset.scrambling;
+      rootEl.dataset.glitched = "true";
     }
   }
 
   requestAnimationFrame(update);
 }
 
-function initInitialGlitchDecode() {
-  const targets = document.querySelectorAll(".glitch-text, #reflection-content p");
-
-  targets.forEach((el, index) => {
-    const hasElementChildren = el.children.length > 0;
-    const delay = Math.min(index * 22, 450);
-
-    setTimeout(() => {
-      if (!hasElementChildren) {
-        scrambleTextElement(el, 850);
-      } else {
-        scrambleNodeTree(el, 850);
+const glitchObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const delay = Number(el.dataset.glitchDelay || 0);
+        setTimeout(() => {
+          scrambleWordByWord(el);
+        }, delay);
+        glitchObserver.unobserve(el);
       }
-    }, delay);
+    });
+  },
+  {
+    threshold: 0.12,
+    rootMargin: "0px 0px -25px 0px"
+  }
+);
+
+function observeGlitchElements(container = document) {
+  const targets = container.querySelectorAll(GLITCH_SELECTOR);
+  let index = 0;
+
+  targets.forEach((el) => {
+    if (el.closest(".code-preview") || el.closest(".modal-box")) return;
+    if (el.parentElement && el.parentElement.closest(GLITCH_SELECTOR)) return;
+    if (el.dataset.glitchObserved === "true") return;
+
+    el.dataset.glitchObserved = "true";
+    el.dataset.glitchDelay = String((index % 6) * 75);
+    index++;
+
+    glitchObserver.observe(el);
   });
 }
 
@@ -322,6 +354,8 @@ function renderProjects(filterCategory = "all", animateImmediately = false) {
       `;
     })
     .join("");
+
+  observeGlitchElements(projectsGrid);
 }
 
 filterButtons.forEach((btn) => {
@@ -374,6 +408,7 @@ function renderCertificates() {
       .filter((item) => item.cert.category === "Akademik")
       .map((item, localIdx) => createCertCardHTML(item.cert, item.idx, localIdx))
       .join("");
+    observeGlitchElements(academicGrid);
   }
 
   if (nonAcademicGrid) {
@@ -381,6 +416,7 @@ function renderCertificates() {
       .filter((item) => item.cert.category === "Non-Akademik")
       .map((item, localIdx) => createCertCardHTML(item.cert, item.idx, localIdx))
       .join("");
+    observeGlitchElements(nonAcademicGrid);
   }
 
   document.querySelectorAll(".cert-card").forEach((card) => {
@@ -528,5 +564,5 @@ document.addEventListener("DOMContentLoaded", () => {
   renderProjects("all", false);
   renderCertificates();
   initScrollReveal();
-  initInitialGlitchDecode();
+  observeGlitchElements(document);
 });

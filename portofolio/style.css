@@ -1,243 +1,434 @@
 /* =========================================================
-   METALLIC SILVER THEME: DOMINAN SILVER + COBALT & GUNMETAL
+   PORTFOLIO UAS KEWARGANEGARAAN — METALLIC SILVER EDITION
+   Full Stylesheet (Layout, Responsive Grids, Photo Guards,
+   Brushed Silver Theme, Modal, Side Menu & Animations)
+   ========================================================= */
+
+/* =========================================================
+   1. CSS VARIABLES & THEME PALETTE (DOMINAN METALLIC SILVER)
    ========================================================= */
 :root,
 [data-theme="dark"] {
-  --bg-primary: #d8dee8 !important;
-  --bg-secondary: #cfd6e2 !important;
-  --bg-tertiary: #c2cbd9 !important;
-  --bg-card: rgba(244, 247, 252, 0.82) !important;
-  --bg-card-hover: rgba(255, 255, 255, 0.95) !important;
-  --bg-nav: rgba(220, 226, 236, 0.85) !important;
+  /* Base Metallic Silver Surfaces */
+  --bg-primary: #d4dce6;
+  --bg-secondary: #c7d1de;
+  --bg-tertiary: #b8c4d4;
+  --bg-section-alt: rgba(186, 197, 212, 0.42);
 
-  --text-primary: #121722 !important;
-  --text-secondary: #374151 !important;
-  --text-muted: #5b6577 !important;
+  /* Elevated Porcelain-Silver Cards */
+  --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 243, 249, 0.88) 100%);
+  --bg-card-solid: #f4f7fb;
+  --bg-card-hover: #ffffff;
+  --bg-nav: rgba(218, 226, 236, 0.86);
 
-  --accent-cyan: #2563eb !important;
-  --accent-blue: #1d4ed8 !important;
-  --accent-purple: #dc2626 !important;
-  --accent-primary: #2563eb !important;
+  /* High-Contrast Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
 
-  --border-color: rgba(18, 23, 34, 0.12) !important;
-  --border-highlight: rgba(37, 99, 235, 0.45) !important;
-  --shadow-card: 0 12px 30px rgba(18, 23, 34, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  /* Rich Complementary Accents (Cobalt Blue + Crimson + Gunmetal) */
+  --accent-primary: #1d4ed8;
+  --accent-cyan: #2563eb;
+  --accent-blue: #1e40af;
+  --accent-crimson: #dc2626;
+  --accent-purple: #dc2626;
+  --accent-gunmetal: #111827;
+
+  /* Metallic Borders & Dimensional Shadows */
+  --border-color: rgba(15, 23, 42, 0.13);
+  --border-strong: rgba(15, 23, 42, 0.22);
+  --border-highlight: rgba(29, 78, 216, 0.5);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 14px 32px -8px rgba(15, 23, 42, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --shadow-hover: 0 22px 42px -10px rgba(29, 78, 216, 0.2), inset 0 1px 0 #ffffff;
+
+  /* Typography & Layout Tokens */
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --transition: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --container-max: 1180px;
 }
 
-/* Mode alternatif saat tombol tema di pojok kanan atas diklik (Dark Titanium Silver) */
+/* Mode Alternatif Saat Tombol Tema Diklik: Dark Titanium Chrome */
 [data-theme="light"] {
-  --bg-primary: #1c212b !important;
-  --bg-secondary: #232936 !important;
-  --bg-tertiary: #2c3342 !important;
-  --bg-card: rgba(38, 45, 58, 0.88) !important;
-  --bg-card-hover: rgba(46, 54, 70, 0.96) !important;
-  --bg-nav: rgba(28, 33, 43, 0.88) !important;
+  --bg-primary: #11161f;
+  --bg-secondary: #171e2b;
+  --bg-tertiary: #1f2738;
+  --bg-section-alt: rgba(26, 34, 48, 0.65);
 
-  --text-primary: #f1f5f9 !important;
-  --text-secondary: #cbd5e1 !important;
-  --text-muted: #94a3b8 !important;
+  --bg-card: linear-gradient(155deg, rgba(34, 43, 59, 0.92) 0%, rgba(23, 30, 43, 0.9) 100%);
+  --bg-card-solid: #1e2636;
+  --bg-card-hover: #252f42;
+  --bg-nav: rgba(17, 22, 31, 0.88);
 
-  --accent-cyan: #60a5fa !important;
-  --accent-blue: #3b82f6 !important;
-  --accent-purple: #f87171 !important;
-  --accent-primary: #60a5fa !important;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
 
-  --border-color: rgba(226, 232, 240, 0.14) !important;
-  --border-highlight: rgba(96, 165, 250, 0.5) !important;
-  --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  --accent-primary: #60a5fa;
+  --accent-cyan: #60a5fa;
+  --accent-blue: #3b82f6;
+  --accent-crimson: #f87171;
+  --accent-purple: #f87171;
+  --accent-gunmetal: #090d14;
+
+  --border-color: rgba(226, 232, 240, 0.12);
+  --border-strong: rgba(226, 232, 240, 0.22);
+  --border-highlight: rgba(96, 165, 250, 0.55);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 16px 36px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-hover: 0 22px 44px -10px rgba(59, 130, 246, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Tekstur Metallic Silver dengan kilau cahaya halus */
+/* =========================================================
+   2. RESET, BASE TYPOGRAPHY & BRUSHED SILVER BACKGROUND
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
 body {
-  background-color: var(--bg-primary) !important;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  /* Tekstur Silver Metalik dengan garis grid halus & kilau cahaya agar tidak kosong */
   background-image:
-    radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.75) 0%, transparent 42%),
-    radial-gradient(circle at 88% 22%, rgba(37, 99, 235, 0.11) 0%, transparent 40%),
-    radial-gradient(circle at 80% 85%, rgba(220, 38, 38, 0.08) 0%, transparent 42%),
-    linear-gradient(135deg, #e3e8f0 0%, #cfd6e3 50%, #dce2ec 100%) !important;
-  color: var(--text-primary) !important;
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 38%),
+    radial-gradient(circle at 88% 18%, rgba(29, 78, 216, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 82% 82%, rgba(220, 38, 38, 0.09) 0%, transparent 42%),
+    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+    linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 48%, #dbe3ee 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  background-attachment: fixed;
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 [data-theme="light"] body {
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(96, 165, 250, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 85% 80%, rgba(248, 113, 113, 0.08) 0%, transparent 45%),
-    linear-gradient(135deg, #1a1f29 0%, #242b38 50%, #1c212b 100%) !important;
+    radial-gradient(circle at 14% 12%, rgba(96, 165, 250, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 86% 80%, rgba(248, 113, 113, 0.09) 0%, transparent 42%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(135deg, #0f141d 0%, #192130 50%, #121824 100%);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
 }
 
-body::before,
-body::after,
-.hero-glow,
-.bg-glow {
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, transparent 70%) !important;
+img,
+svg {
+  max-width: 100%;
+  display: block;
 }
 
-/* Navbar & Brand */
-.navbar {
-  background: var(--bg-nav) !important;
-  backdrop-filter: blur(14px) !important;
-  border-bottom: 1px solid var(--border-color) !important;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Custom Scrollbar Silver */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #64748b;
+  border-radius: 999px;
+  border: 2px solid var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* =========================================================
+   3. CONTAINER, SECTIONS & SECTION HEADERS
+   ========================================================= */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section {
+  padding: 96px 0;
+  position: relative;
+}
+
+.section:nth-of-type(even) {
+  background: var(--bg-section-alt);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 54px;
+}
+
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  background: rgba(29, 78, 216, 0.1);
+  border: 1px solid rgba(29, 78, 216, 0.25);
+  margin-bottom: 14px;
+}
+
+[data-theme="light"] .section-tag {
+  background: rgba(96, 165, 250, 0.14);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.section-title {
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.section-subtitle {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.gradient-text,
 .brand-accent,
-.hero-title span,
-.gradient-text {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 55%, #dc2626 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+.hero-title span {
+  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 52%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
+[data-theme="light"] .gradient-text,
 [data-theme="light"] .brand-accent,
-[data-theme="light"] .hero-title span,
-[data-theme="light"] .gradient-text {
-  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 55%, #f87171 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+[data-theme="light"] .hero-title span {
+  background: linear-gradient(135deg, #93c5fd 0%, #60a5fa 52%, #f87171 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================================================
+   4. NAVBAR & MOBILE NAVIGATION
+   ========================================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--bg-nav);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+.nav-container,
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  gap: 20px;
+}
+
+.nav-brand,
+.brand,
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
 }
 
 .brand-dot {
-  background: #dc2626 !important;
-  box-shadow: 0 0 10px rgba(220, 38, 38, 0.55) !important;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 10px rgba(220, 38, 38, 0.65);
+  flex-shrink: 0;
 }
 
-/* Kartu Silver-Glass Timbul */
-.card,
-.project-card,
-.cert-card,
-.education-card,
-.modal-box,
-.pillar-item,
-.skill-card {
-  background: var(--bg-card) !important;
-  backdrop-filter: blur(12px) !important;
-  border: 1px solid var(--border-color) !important;
-  box-shadow: var(--shadow-card) !important;
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
 }
 
-.card:hover,
-.project-card:hover,
-.cert-card:hover {
-  background: var(--bg-card-hover) !important;
-  border-color: var(--border-highlight) !important;
-  transform: translateY(-4px);
-  box-shadow: 0 18px 36px rgba(37, 99, 235, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+.nav-link {
+  position: relative;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  padding: 6px 2px;
+  transition: color var(--transition);
 }
 
-/* Kartu Code Preview tetap Dark Gunmetal agar kontras tajam di atas Silver */
-.code-preview {
-  background: linear-gradient(145deg, #141923 0%, #1e2533 100%) !important;
-  color: #e2e8f0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  box-shadow: 0 20px 40px rgba(18, 23, 34, 0.22) !important;
+.nav-link:hover,
+.nav-link.active {
+  color: var(--text-primary);
 }
 
-/* Tombol Utama & Filter Aktif: Deep Gunmetal ke Electric Cobalt */
-.btn-primary,
-.filter-btn.active {
-  background: linear-gradient(135deg, #161b26 0%, #1d4ed8 100%) !important;
-  color: #ffffff !important;
-  border: 1px solid rgba(255, 255, 255, 0.2) !important;
-  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25) !important;
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-crimson));
+  transition: width var(--transition);
 }
 
-.btn-primary:hover,
-.filter-btn.active:hover {
-  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#theme-toggle,
+.theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+#theme-toggle:hover,
+.theme-toggle:hover {
+  border-color: var(--border-highlight);
+  color: var(--accent-primary);
   transform: translateY(-2px);
 }
 
-.btn-secondary,
-.btn-outline,
-.filter-btn {
-  background: rgba(255, 255, 255, 0.65) !important;
-  color: #121722 !important;
-  border: 1px solid rgba(18, 23, 34, 0.16) !important;
+#nav-toggle,
+.nav-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
 }
 
-[data-theme="light"] .btn-secondary,
-[data-theme="light"] .btn-outline,
-[data-theme="light"] .filter-btn {
-  background: rgba(255, 255, 255, 0.08) !important;
-  color: #f1f5f9 !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-}
-
-/* Badge, Tag & Status */
-.section-tag,
-.project-course,
-.cert-group-badge,
-.cert-group-badge.academic,
-.tech-tag,
-.project-format,
-.skill-level-badge,
-.edu-badge {
-  background: rgba(37, 99, 235, 0.1) !important;
-  color: #1d4ed8 !important;
-  border: 1px solid rgba(37, 99, 235, 0.25) !important;
-  font-weight: 600 !important;
-}
-
-[data-theme="light"] .section-tag,
-[data-theme="light"] .project-course,
-[data-theme="light"] .cert-group-badge,
-[data-theme="light"] .tech-tag,
-[data-theme="light"] .project-format,
-[data-theme="light"] .skill-level-badge,
-[data-theme="light"] .edu-badge {
-  background: rgba(96, 165, 250, 0.14) !important;
-  color: #93c5fd !important;
-  border: 1px solid rgba(96, 165, 250, 0.3) !important;
-}
-
-.status-ongoing {
-  background: rgba(220, 38, 38, 0.09) !important;
-  color: #b91c1c !important;
-  border: 1px solid rgba(220, 38, 38, 0.24) !important;
-  padding: 3px 10px !important;
-  border-radius: 999px !important;
-}
-
-[data-theme="light"] .status-ongoing {
-  background: rgba(248, 113, 113, 0.14) !important;
-  color: #fca5a5 !important;
-  border-color: rgba(248, 113, 113, 0.3) !important;
-}
-
-.pulse-dot {
-  background: #dc2626 !important;
-  box-shadow: 0 0 8px rgba(220, 38, 38, 0.65) !important;
-}
-
-/* Navigasi Aktif & Side Scroll Menu */
-.nav-link.active::after {
-  background: linear-gradient(90deg, #2563eb, #dc2626) !important;
-}
-
+/* =========================================================
+   5. FLOATING SIDE SCROLL MENU
+   ========================================================= */
 .side-scroll-menu {
-  background: rgba(244, 247, 252, 0.85) !important;
-  border: 1px solid rgba(18, 23, 34, 0.14) !important;
-  box-shadow: 0 10px 25px rgba(18, 23, 34, 0.12) !important;
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%) translateX(24px);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 8px;
+  border-radius: 999px;
+  background: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.35s ease;
+}
+
+.side-scroll-menu.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-50%) translateX(0);
+}
+
+.side-menu-item {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all var(--transition);
+}
+
+.side-menu-item:hover {
+  background: rgba(29, 78, 216, 0.14);
+  color: var(--accent-primary);
 }
 
 .side-menu-item.active {
-  background: #1d4ed8 !important;
-  color: #ffffff !important;
+  background: var(--accent-primary);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
 }
 
-/* Footer & Placeholder Gambar */
-footer,
-.footer {
-  background: rgba(203, 211, 224, 0.7) !important;
-  border-top: 1px solid var(--border-color) !important;
-}
-
-[data-theme="light"] footer,
-[data-theme="light"] .footer {
-  background: rgba(24, 29, 39, 0.85) !important;
-}
-
-.cert-placeholder-box {
-  background: rgba(18, 23, 34, 0.05) !important;
-  color: var(--text-secondary) !important;
-  border: 1px dashed rgba(18, 23, 34, 0.22) !important;
-}
+/* =========================================================
+   6. HERO SECTION (#home)
+   ========================================================= */
+.hero {
+  min

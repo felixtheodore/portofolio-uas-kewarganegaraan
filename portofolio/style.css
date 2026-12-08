@@ -1,68 +1,44 @@
 /* =========================================================
-   PORTFOLIO UAS KEWARGANEGARAAN — METALLIC SILVER EDITION
-   Full Stylesheet (Layout, Responsive Grids, Photo Guards,
-   Brushed Silver Theme, Modal, Side Menu & Animations)
-   ========================================================= */
-
-/* =========================================================
-   1. CSS VARIABLES & THEME PALETTE (DOMINAN METALLIC SILVER)
+   1. PALET WARNA: DOMINAN METALLIC SILVER + COBALT & GUNMETAL
    ========================================================= */
 :root,
 [data-theme="dark"] {
-  /* Base Metallic Silver Surfaces */
-  --bg-primary: #d4dce6;
-  --bg-secondary: #c7d1de;
-  --bg-tertiary: #b8c4d4;
-  --bg-section-alt: rgba(186, 197, 212, 0.42);
-
-  /* Elevated Porcelain-Silver Cards */
-  --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(238, 243, 249, 0.88) 100%);
+  --bg-primary: #cfd8e3;
+  --bg-secondary: #c1ccd9;
+  --bg-section-alt: rgba(176, 189, 206, 0.45);
+  --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 241, 248, 0.9) 100%);
   --bg-card-solid: #f4f7fb;
-  --bg-card-hover: #ffffff;
-  --bg-nav: rgba(218, 226, 236, 0.86);
+  --bg-nav: rgba(214, 223, 235, 0.88);
 
-  /* High-Contrast Typography */
   --text-primary: #0f172a;
   --text-secondary: #334155;
   --text-muted: #64748b;
 
-  /* Rich Complementary Accents (Cobalt Blue + Crimson + Gunmetal) */
   --accent-primary: #1d4ed8;
   --accent-cyan: #2563eb;
-  --accent-blue: #1e40af;
   --accent-crimson: #dc2626;
-  --accent-purple: #dc2626;
-  --accent-gunmetal: #111827;
 
-  /* Metallic Borders & Dimensional Shadows */
-  --border-color: rgba(15, 23, 42, 0.13);
-  --border-strong: rgba(15, 23, 42, 0.22);
-  --border-highlight: rgba(29, 78, 216, 0.5);
-  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
-  --shadow-card: 0 14px 32px -8px rgba(15, 23, 42, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --shadow-hover: 0 22px 42px -10px rgba(29, 78, 216, 0.2), inset 0 1px 0 #ffffff;
+  --border-color: rgba(15, 23, 42, 0.14);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --border-highlight: rgba(29, 78, 216, 0.55);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-card: 0 14px 32px -8px rgba(15, 23, 42, 0.14), inset 0 1px 0 #ffffff;
+  --shadow-hover: 0 22px 42px -10px rgba(29, 78, 216, 0.22), inset 0 1px 0 #ffffff;
 
-  /* Typography & Layout Tokens */
   --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
-  --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
-  --radius-xl: 26px;
   --transition: 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
-  --container-max: 1180px;
 }
 
 /* Mode Alternatif Saat Tombol Tema Diklik: Dark Titanium Chrome */
 [data-theme="light"] {
   --bg-primary: #11161f;
   --bg-secondary: #171e2b;
-  --bg-tertiary: #1f2738;
   --bg-section-alt: rgba(26, 34, 48, 0.65);
-
-  --bg-card: linear-gradient(155deg, rgba(34, 43, 59, 0.92) 0%, rgba(23, 30, 43, 0.9) 100%);
+  --bg-card: linear-gradient(155deg, rgba(34, 43, 59, 0.94) 0%, rgba(23, 30, 43, 0.92) 100%);
   --bg-card-solid: #1e2636;
-  --bg-card-hover: #252f42;
   --bg-nav: rgba(17, 22, 31, 0.88);
 
   --text-primary: #f1f5f9;
@@ -71,13 +47,10 @@
 
   --accent-primary: #60a5fa;
   --accent-cyan: #60a5fa;
-  --accent-blue: #3b82f6;
   --accent-crimson: #f87171;
-  --accent-purple: #f87171;
-  --accent-gunmetal: #090d14;
 
-  --border-color: rgba(226, 232, 240, 0.12);
-  --border-strong: rgba(226, 232, 240, 0.22);
+  --border-color: rgba(226, 232, 240, 0.13);
+  --border-strong: rgba(226, 232, 240, 0.24);
   --border-highlight: rgba(96, 165, 250, 0.55);
   --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.3);
   --shadow-card: 0 16px 36px -8px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -85,7 +58,7 @@
 }
 
 /* =========================================================
-   2. RESET, BASE TYPOGRAPHY & BRUSHED SILVER BACKGROUND
+   2. RESET & BASE METALLIC SILVER TEXTURE
    ========================================================= */
 *,
 *::before,
@@ -104,19 +77,17 @@ body {
   font-family: var(--font-sans);
   color: var(--text-primary);
   background-color: var(--bg-primary);
-  /* Tekstur Silver Metalik dengan garis grid halus & kilau cahaya agar tidak kosong */
   background-image:
-    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 38%),
-    radial-gradient(circle at 88% 18%, rgba(29, 78, 216, 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.85) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(29, 78, 216, 0.13) 0%, transparent 42%),
     radial-gradient(circle at 82% 82%, rgba(220, 38, 38, 0.09) 0%, transparent 42%),
-    linear-gradient(rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
-    linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 48%, #dbe3ee 100%);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+    linear-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(135deg, #dfe6ef 0%, #c6d1df 50%, #d8e1ec 100%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px, 100% 100%;
   background-attachment: fixed;
   line-height: 1.65;
   overflow-x: hidden;
-  transition: background-color 0.35s ease, color 0.35s ease;
 }
 
 [data-theme="light"] body {
@@ -126,7 +97,7 @@ body {
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(135deg, #0f141d 0%, #192130 50%, #121824 100%);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100%;
+  background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px, 100% 100%;
 }
 
 img,
@@ -140,11 +111,6 @@ a {
   text-decoration: none;
 }
 
-ul,
-ol {
-  list-style: none;
-}
-
 button {
   font-family: inherit;
   cursor: pointer;
@@ -152,37 +118,18 @@ button {
   background: none;
 }
 
-/* Custom Scrollbar Silver */
-::-webkit-scrollbar {
-  width: 9px;
-}
-
-::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-}
-
-::-webkit-scrollbar-thumb {
-  background: #64748b;
-  border-radius: 999px;
-  border: 2px solid var(--bg-secondary);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-primary);
-}
-
 /* =========================================================
-   3. CONTAINER, SECTIONS & SECTION HEADERS
+   3. CONTAINER & SECTIONS
    ========================================================= */
 .container {
   width: 100%;
-  max-width: var(--container-max);
+  max-width: 1160px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .section {
-  padding: 96px 0;
+  padding: 92px 0;
   position: relative;
 }
 
@@ -195,7 +142,7 @@ button {
 .section-header {
   text-align: center;
   max-width: 680px;
-  margin: 0 auto 54px;
+  margin: 0 auto 50px;
 }
 
 .section-tag {
@@ -207,32 +154,25 @@ button {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.6px;
   text-transform: uppercase;
+  letter-spacing: 0.6px;
   color: var(--accent-primary);
-  background: rgba(29, 78, 216, 0.1);
+  background: rgba(29, 78, 216, 0.11);
   border: 1px solid rgba(29, 78, 216, 0.25);
   margin-bottom: 14px;
 }
 
-[data-theme="light"] .section-tag {
-  background: rgba(96, 165, 250, 0.14);
-  border-color: rgba(96, 165, 250, 0.3);
-}
-
 .section-title {
-  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
   font-weight: 800;
   line-height: 1.2;
-  letter-spacing: -0.02em;
   color: var(--text-primary);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .section-subtitle {
   font-size: 1.02rem;
   color: var(--text-secondary);
-  line-height: 1.7;
 }
 
 .gradient-text,
@@ -252,16 +192,14 @@ button {
 }
 
 /* =========================================================
-   4. NAVBAR & MOBILE NAVIGATION
+   4. NAVBAR & FLOATING SIDE MENU
    ========================================================= */
 .navbar {
   position: sticky;
   top: 0;
   z-index: 1000;
-  width: 100%;
   background: var(--bg-nav);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
 }
@@ -283,7 +221,6 @@ button {
   gap: 10px;
   font-size: 1.25rem;
   font-weight: 800;
-  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
@@ -293,13 +230,12 @@ button {
   border-radius: 50%;
   background: var(--accent-crimson);
   box-shadow: 0 0 10px rgba(220, 38, 38, 0.65);
-  flex-shrink: 0;
 }
 
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 26px;
 }
 
 .nav-link {
@@ -340,7 +276,9 @@ button {
 }
 
 #theme-toggle,
-.theme-toggle {
+.theme-toggle,
+#nav-toggle,
+.nav-toggle {
   width: 40px;
   height: 40px;
   border-radius: 12px;
@@ -349,45 +287,28 @@ button {
   justify-content: center;
   background: var(--bg-card-solid);
   color: var(--text-primary);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--border-strong);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition);
-}
-
-#theme-toggle:hover,
-.theme-toggle:hover {
-  border-color: var(--border-highlight);
-  color: var(--accent-primary);
-  transform: translateY(-2px);
 }
 
 #nav-toggle,
 .nav-toggle {
   display: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg-card-solid);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
 }
 
-/* =========================================================
-   5. FLOATING SIDE SCROLL MENU
-   ========================================================= */
+/* Side Scroll Menu yang rapi & muat teks */
 .side-scroll-menu {
   position: fixed;
-  right: 20px;
+  right: 18px;
   top: 50%;
   transform: translateY(-50%) translateX(24px);
   z-index: 900;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   padding: 10px 8px;
-  border-radius: 999px;
+  border-radius: 16px;
   background: var(--bg-nav);
   backdrop-filter: blur(14px);
   border: 1px solid var(--border-strong);
@@ -404,15 +325,13 @@ button {
 }
 
 .side-menu-item {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 10px;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-secondary);
+  white-space: nowrap;
+  text-align: left;
   transition: all var(--transition);
 }
 
@@ -428,7 +347,715 @@ button {
 }
 
 /* =========================================================
-   6. HERO SECTION (#home)
+   5. HERO, ABOUT & SKILLS
    ========================================================= */
 .hero {
-  min
+  min-height: calc(100vh - 72px);
+  display: flex;
+  align-items: center;
+  padding: 68px 0 84px;
+}
+
+.hero-grid,
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  align-items: center;
+  gap: 44px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 4.3vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  transition: all var(--transition);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #111827 0%, #1d4ed8 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.4);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -6px rgba(29, 78, 216, 0.52);
+}
+
+.btn-secondary,
+.btn-outline {
+  background: var(--bg-card-solid);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.stat-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.code-preview {
+  background: linear-gradient(150deg, #0f172a 0%, #1e293b 100%);
+  color: #e2e8f0;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 50px -12px rgba(15, 23, 42, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  padding: 24px;
+}
+
+.code-preview::before {
+  content: "●  ●  ●   mahasiswa_pradita.json";
+  display: block;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.code-preview code {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Universal Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  border-color: var(--border-highlight);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-4px);
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.85fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.about-narrative {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-card);
+}
+
+.about-narrative h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.about-narrative p {
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.about-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.education-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.edu-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(29, 78, 216, 0.12);
+  color: var(--accent-primary);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.pillars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.skill-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.skill-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.skill-level-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(29, 78, 216, 0.11);
+  color: var(--accent-primary);
+}
+
+.skill-bar {
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+  margin: 14px 0;
+}
+
+.skill-progress {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #111827 0%, #2563eb 75%, #dc2626 100%);
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-tag {
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border-color);
+}
+
+/* =========================================================
+   6. PROYEK & SERTIFIKAT (2 KOLOM RAPI + KUNCI RASIO FOTO)
+   ========================================================= */
+.filter-bar,
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, #111827 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Grid 2 Kolom agar Kartu Kiri & Kanan Geser Seimbang */
+#projects-grid,
+.projects-grid,
+#academic-certs-grid,
+#non-academic-certs-grid,
+.certs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
+}
+
+.project-card,
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+}
+
+.cert-card {
+  cursor: pointer;
+}
+
+/* Bingkai Foto Proyek & Sertifikat Terkunci Rapi */
+.project-thumb,
+.cert-thumb {
+  width: 100%;
+  height: 225px;
+  min-height: 225px;
+  max-height: 225px;
+  overflow: hidden;
+  background: #1e293b;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.project-thumb img,
+.cert-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-thumb img,
+.cert-card:hover .cert-thumb img {
+  transform: scale(1.06);
+}
+
+.project-body,
+.cert-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.project-course,
+.cert-group-badge {
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(29, 78, 216, 0.11);
+  color: var(--accent-primary);
+  border: 1px solid rgba(29, 78, 216, 0.24);
+}
+
+.status-ongoing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+  border: 1px solid rgba(220, 38, 38, 0.25);
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 8px rgba(220, 38, 38, 0.75);
+}
+
+.project-body h3,
+.cert-body h3 {
+  font-size: 1.14rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.project-body p,
+.cert-body p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.cert-group {
+  margin-bottom: 52px;
+}
+
+.cert-group-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.cert-issuer {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  text-transform: uppercase;
+}
+
+.cert-year {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.cert-placeholder-box {
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.08);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* =========================================================
+   7. MODAL SERTIFIKAT, REFLEKSI & FOOTER
+   ========================================================= */
+.modal,
+.cert-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(9, 13, 22, 0.8);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.28s ease;
+}
+
+.modal.open,
+.cert-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 28px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-media {
+  width: 100%;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.modal-media img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+.reflection-card,
+#reflection-content {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--accent-primary);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  box-shadow: var(--shadow-card);
+}
+
+#reflection-content p {
+  font-size: 1.02rem;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+footer,
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-strong);
+  padding: 42px 0 34px;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-link-bar {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: center;
+}
+
+.simple-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--bg-card-solid);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.simple-footer-link:hover {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
+
+.footer-lecturer {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* =========================================================
+   8. ANIMASI GESER KIRI & KANAN SAAT SCROLL
+   ========================================================= */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(70px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-left.visible,
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================================
+   9. RESPONSIVE (TABLET & HP)
+   ========================================================= */
+@media (max-width: 1024px) {
+  .hero-grid,
+  .hero-container,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side-scroll-menu {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  #nav-toggle,
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .nav-menu {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px 24px;
+    background: var(--bg-card-solid);
+    border-bottom: 1px solid var(--border-strong);
+    transform: translateY(-130%);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  #projects-grid,
+  .projects-grid,
+  #academic-certs-grid,
+  #non-academic-certs-grid,
+  .certs-grid,
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+}

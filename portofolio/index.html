@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio | UAS Mata Kuliah Kewarganegaraan</title>
+  <meta name="description" content="Portofolio Tugas Akhir Sumatif (UAS) Mata Kuliah Kewarganegaraan - Frontend Developer & Mahasiswa Informatika Pradita University." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Garis Aksen Kebangsaan (Merah - Putih - Teknologi) -->
+  <div class="national-accent-bar" aria-hidden="true"></div>
+
+  <!-- Navigasi Utama -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-brand glitch-text">
+        <span class="brand-dot"></span>
+        <span>Portofolio<span class="brand-accent">.id</span></span>
+      </a>
+
+      <nav class="nav-menu" id="nav-menu">
+        <a href="#home" class="nav-link active glitch-text">Beranda</a>
+        <a href="#about" class="nav-link glitch-text">Tentang Saya</a>
+        <a href="#skills" class="nav-link glitch-text">Keahlian</a>
+        <a href="#projects" class="nav-link glitch-text">Proyek</a>
+        <a href="#certificates" class="nav-link glitch-text">Sertifikat</a>
+        <a href="#reflection" class="nav-link glitch-text">Refleksi Diri</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Ganti Tema Tampilan" title="Ganti Tema Dark/Light">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <button class="nav-toggle" id="nav-toggle" aria-label="Buka Menu Navigasi">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Side Menu (Muncul Bergeser dari Samping saat Scroll ke Bawah) -->
+  <aside class="side-scroll-menu" id="side-scroll-menu" aria-label="Navigasi Cepat Samping">
+    <a href="#home" class="side-menu-item active" data-target="home">
+      <span class="side-dot"></span>
+      <span class="side-label">Beranda</span>
+    </a>
+    <a href="#about" class="side-menu-item" data-target="about">
+      <span class="side-dot"></span>
+      <span class="side-label">Tentang</span>
+    </a>
+    <a href="#skills" class="side-menu-item" data-target="skills">
+      <span class="side-dot"></span>
+      <span class="side-label">Keahlian</span>
+    </a>
+    <a href="#projects" class="side-menu-item" data-target="projects">
+      <span class="side-dot"></span>
+      <span class="side-label">Proyek (5)</span>
+    </a>
+    <a href="#certificates" class="side-menu-item" data-target="certificates">
+      <span class="side-dot"></span>
+      <span class="side-label">Sertifikat (10)</span>
+    </a>
+    <a href="#reflection" class="side-menu-item" data-target="reflection">
+      <span class="side-dot"></span>
+      <span class="side-label">Refleksi</span>
+    </a>
+  </aside>
+
+  <main>
+    <!-- SECTION 1: HOME / BERANDA -->
+    <section id="home" class="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal-left">
+          <div class="uas-badge glitch-text">
+            <span class="flag-pill">🇮🇩 Indonesia</span>
+            <span class="divider">•</span>
+            <span>UAS Mata Kuliah Kewarganegaraan</span>
+          </div>
+
+          <h1 class="hero-title glitch-text">
+            Merancang Inovasi Desain <span class="text-gradient">Frontend</span> & Solusi Kode Modern.
+          </h1>
+
+          <p class="hero-description glitch-text">
+            Halo! Saya adalah mahasiswa asal Indonesia yang memiliki passion besar sebagai Frontend Developer. Saya senang merancang ide-ide inovasi desain antarmuka, memecahkan permasalahan kode melalui analisis mandiri maupun kolaborasi bersama AI, serta aktif dipercaya sebagai bagian dari orang-orang terpilih dalam mengeksekusi proyek di lingkungan kelompok maupun kampus.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary glitch-text">
+              <span>Lihat 5 Proyek Berjalan</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#reflection" class="btn btn-secondary glitch-text">Baca Refleksi Diri</a>
+          </div>
+        </div>
+
+        <div class="hero-card-wrapper reveal-right">
+          <div class="profile-summary-card">
+            <div class="card-header-dots">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="file-label">profil-mahasiswa.js</span>
+            </div>
+            <div class="code-preview">
+              <pre><code><span class="kw">const</span> <span class="var">mahasiswa</span> = {
+  <span class="prop">kebangsaan</span>: <span class="str">"Indonesia 🇮🇩"</span>,
+  <span class="prop">kampus</span>: <span class="str">"Pradita University"</span>,
+  <span class="prop">semester</span>: <span class="num">3</span>,
+  <span class="prop">fokusUtama</span>: <span class="str">"Frontend Developer"</span>,
+  <span class="prop">kekuatan</span>: [
+    <span class="str">"Inovasi Desain UI/UX"</span>,
+    <span class="str">"Debugging Mandiri & AI-Assisted"</span>,
+    <span class="str">"Kontributor Proyek Terpilih"</span>
+  ]
+};</code></pre>
+            </div>
+            <div class="mini-stats">
+              <div class="stat-item">
+                <span class="stat-value glitch-text">Sem. 3</span>
+                <span class="stat-label glitch-text">Informatika</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value glitch-text">5 Proyek</span>
+                <span class="stat-label glitch-text">Aktif & Berjalan</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-value glitch-text">10 Slot</span>
+                <span class="stat-label glitch-text">Sertifikat</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT & PENDIDIKAN -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal-left">
+          <span class="section-tag glitch-text">Tentang Saya</span>
+          <h2 class="section-title glitch-text">Kreativitas Desain, Ketajaman Kode & Kontribusi Nyata</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-narrative card reveal-left">
+            <h3 class="glitch-text">Visi & Karakter Berkarya</h3>
+            <p class="glitch-text">
+              Sebagai generasi muda Indonesia di bidang teknologi, saya memandang pengembangan web bukan sekadar menulis baris kode, melainkan menciptakan pengalaman visual yang bermakna dan mudah diakses. Ketertarikan mendalam saya pada dunia Frontend Development mendorong saya untuk terus mengeksplorasi ide-ide segar dalam merancang antarmuka pengguna yang modern dan interaktif.
+            </p>
+            <p class="glitch-text">
+              Ketika berhadapan dengan kendala teknis maupun bug pada kode, saya mengombinasikan pemahaman logika pemrograman pribadi dengan pemanfaatan teknologi Artificial Intelligence (AI) secara cerdas untuk menemukan solusi yang efektif dan terukur.
+            </p>
+            <p class="glitch-text">
+              Di luar eksplorasi individu, saya dikenal aktif dan sering dipercaya menjadi bagian dari tim inti atau orang-orang terpilih dalam kelompok maupun lingkungan sekitar untuk menginisiasi dan menuntaskan proyek-proyek kolaboratif dengan penuh tanggung jawab.
+            </p>
+          </div>
+
+          <div class="about-side">
+            <!-- Kartu Pendidikan -->
+            <div class="education-card card reveal-right">
+              <div class="edu-badge glitch-text">Riwayat Pendidikan</div>
+              <div class="edu-header">
+                <div class="edu-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <div>
+                  <h4 class="glitch-text">Pradita University</h4>
+                  <span class="edu-period glitch-text">2025 – Sekarang • Semester 3</span>
+                </div>
+              </div>
+              <p class="edu-desc glitch-text">
+                Menempuh studi dengan fokus membangun pondasi awal Informatika, mulai dari logika pemrograman, pengembangan antarmuka web, arsitektur backend dasar, hingga manajemen basis data.
+              </p>
+            </div>
+
+            <!-- 3 Pilar Keunggulan -->
+            <div class="pillars-list">
+              <div class="pillar-item card reveal-right">
+                <span class="pillar-num">01</span>
+                <div>
+                  <h4 class="glitch-text">Inovasi Desain Frontend</h4>
+                  <p class="glitch-text">Merancang konsep visual dan tata letak antarmuka yang estetis serta responsif.</p>
+                </div>
+              </div>
+              <div class="pillar-item card reveal-right">
+                <span class="pillar-num">02</span>
+                <div>
+                  <h4 class="glitch-text">Problem Solving Mandiri & AI</h4>
+                  <p class="glitch-text">Menganalisis error kode dan merumuskan solusi cepat dengan dukungan AI.</p>
+                </div>
+              </div>
+              <div class="pillar-item card reveal-right">
+                <span class="pillar-num">03</span>
+                <div>
+                  <h4 class="glitch-text">Kontributor Proyek Terpilih</h4>
+                  <p class="glitch-text">Aktif dipercaya menangani proyek penting dalam kelompok dan lingkungan.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SKILL & TEKNOLOGI -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-left">
+          <span class="section-tag glitch-text">Kompetensi Teknis</span>
+          <h2 class="section-title glitch-text">Skill & Teknologi yang Dikuasai</h2>
+          <p class="section-subtitle glitch-text">
+            Kombinasi keahlian utama di bidang Frontend & Desain UI, didukung pemahaman Backend dan Database.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Kategori 1: Frontend -->
+          <div class="skill-card card reveal-left">
+            <div class="skill-card-top">
+              <div class="skill-icon frontend">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="skill-level-badge primary glitch-text">Fokus Utama</span>
+            </div>
+            <h3 class="glitch-text">Frontend Development</h3>
+            <p class="skill-desc glitch-text">Membangun tampilan web interaktif, responsif, dan terstruktur.</p>
+            <div class="tech-tags">
+              <span class="tech-tag glitch-text">HTML</span>
+              <span class="tech-tag glitch-text">CSS</span>
+              <span class="tech-tag glitch-text">JavaScript</span>
+              <span class="tech-tag glitch-text">React.js</span>
+            </div>
+          </div>
+
+          <!-- Kategori 2: UI/UX & Desain -->
+          <div class="skill-card card reveal-right">
+            <div class="skill-card-top">
+              <div class="skill-icon design">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+              </div>
+              <span class="skill-level-badge primary glitch-text">Inovasi Desain</span>
+            </div>
+            <h3 class="glitch-text">UI/UX & Desain Grafis</h3>
+            <p class="skill-desc glitch-text">Merancang wireframe, prototipe antarmuka, dan aset visual kreatif.</p>
+            <div class="tech-tags">
+              <span class="tech-tag glitch-text">Figma</span>
+              <span class="tech-tag glitch-text">Canva</span>
+            </div>
+          </div>
+
+          <!-- Kategori 3: Backend -->
+          <div class="skill-card card reveal-left">
+            <div class="skill-card-top">
+              <div class="skill-icon backend">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </div>
+              <span class="skill-level-badge glitch-text">Dasar – Menengah</span>
+            </div>
+            <h3 class="glitch-text">Backend Development</h3>
+            <p class="skill-desc glitch-text">Memahami logika server, routing dasar, dan integrasi API.</p>
+            <div class="tech-tags">
+              <span class="tech-tag glitch-text">Python</span>
+              <span class="tech-tag glitch-text">Django</span>
+              <span class="tech-tag glitch-text">Flask</span>
+              <span class="tech-tag glitch-text">Node.js</span>
+              <span class="tech-tag glitch-text">Express.js</span>
+            </div>
+          </div>
+
+          <!-- Kategori 4: Database -->
+          <div class="skill-card card reveal-right">
+            <div class="skill-card-top">
+              <div class="skill-icon database">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+              </div>
+              <span class="skill-level-badge glitch-text">Manajemen Data</span>
+            </div>
+            <h3 class="glitch-text">Database Relasional</h3>
+            <p class="skill-desc glitch-text">Perancangan tabel, query data, dan penyimpanan aplikasi.</p>
+            <div class="tech-tags">
+              <span class="tech-tag glitch-text">MySQL</span>
+              <span class="tech-tag glitch-text">MariaDB</span>
+              <span class="tech-tag glitch-text">SQLite</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 5 PROYEK -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal-left">
+          <span class="section-tag glitch-text">Aktivitas & Karya</span>
+          <h2 class="section-title glitch-text">5 Proyek Akademik & Pengembangan</h2>
+          <p class="section-subtitle glitch-text">
+            Daftar 5 proyek mata kuliah Kewarganegaraan, Pancasila, dan pengembangan Frontend yang dikerjakan.
+          </p>
+        </div>
+
+        <!-- Filter Kategori Proyek -->
+        <div class="filter-bar reveal-right" role="tablist" aria-label="Filter Proyek">
+          <button class="filter-btn active glitch-text" data-filter="all">Semua (5)</button>
+          <button class="filter-btn glitch-text" data-filter="Kewarganegaraan">Kewarganegaraan</button>
+          <button class="filter-btn glitch-text" data-filter="Pancasila">Pancasila</button>
+          <button class="filter-btn glitch-text" data-filter="Frontend & UI">Frontend & UI</button>
+        </div>
+
+        <!-- Container 5 Proyek (Dirender via script.js) -->
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SERTIFIKAT (5 AKADEMIK & 5 NON-AKADEMIK) -->
+    <section id="certificates" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal-left">
+          <span class="section-tag glitch-text">Dokumentasi & Apresiasi</span>
+          <h2 class="section-title glitch-text">Sertifikat Akademik & Non-Akademik</h2>
+          <p class="section-subtitle glitch-text">
+            Terbagi menjadi 5 slot Sertifikat Akademik dan 5 slot Sertifikat Non-Akademik. Klik kartu untuk melihat ukuran penuh.
+          </p>
+        </div>
+
+        <!-- Kelompok 1: 5 Sertifikat Akademik -->
+        <div class="cert-group reveal-left">
+          <div class="cert-group-header">
+            <span class="cert-group-badge academic glitch-text">5 Slot</span>
+            <h3 class="glitch-text">Sertifikat Akademik</h3>
+          </div>
+          <div class="certificates-grid" id="academic-certs-grid"></div>
+        </div>
+
+        <!-- Kelompok 2: 5 Sertifikat Non-Akademik -->
+        <div class="cert-group reveal-right">
+          <div class="cert-group-header">
+            <span class="cert-group-badge non-academic glitch-text">5 Slot</span>
+            <h3 class="glitch-text">Sertifikat Non-Akademik</h3>
+          </div>
+          <div class="certificates-grid" id="non-academic-certs-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: REFLEKSI DIRI (ISI BISA KAMU KETIK SENDIRI DI SINI) -->
+    <section id="reflection" class="section">
+      <div class="container">
+        <div class="section-header reveal-left">
+          <span class="section-tag glitch-text">Tugas Akhir Sumatif (UAS)</span>
+          <h2 class="section-title glitch-text">Refleksi Diri Kewarganegaraan</h2>
+          <p class="section-subtitle glitch-text">
+            Catatan reflektif mengenai pembelajaran nilai kontribusi dan apa saja yang saya alami saat menjalani mata kuliah kewarganegaraan.
+          </p>
+        </div>
+
+        <article class="reflection-card card reveal-right">
+          <div class="reflection-top-bar">
+            <span class="reflection-pill glitch-text">✍️ Lembar Refleksi Mahasiswa</span>
+            <span class="reflection-meta glitch-text">Mata Kuliah Kewarganegaraan • Pradita University</span>
+          </div>
+
+          <!-- =====================================================================
+               TULIS / GANTI TEKS REFLEKSI DIRI KAMU DI DALAM DIV `.reflection-body` DI BAWAH INI
+               ===================================================================== -->
+          <div class="reflection-body" id="reflection-content">
+            <p>
+              dalam tugas kelompok kewarganegaraan kali tugas saya lumayan beragam yaitu saya mencatat percakapan daski saat wawancara juga sebagai backup bila ada yang terlupa untuk ditanyakan pada pak erick daski saat wawancara dan juga melakukan minor fixing untuk beberapa hal yang perlu diperbaiki dalam laporan kami.
+            </p>
+            <p>
+              merapikan video seperti menyambungkan audio dengan video agar tidak rusak saat video ditayangkan, melakukan editing pada video agar lebih menarik dan mudah dipahami oleh penonton, selain itu saya juga mencatat apa saja perbaikan yang akan dibutuhkan oleh projek kami
+            </p>
+            <p>
+              dalam tugas kelompok kami saya merasa diperlukan dan mencoba untuk berkontribusi sebisa saya untuk menyelesaikan tugas kewarganegaraan kami kali ini, kelompok saya diisi oleh beberapa orang yang sudah berpengalaman pada bidangnya masing masing.
+            </p>
+          </div>
+          <!-- ===================================================================== -->
+        </article>
+      </div>
+    </section>
+  </main>
+
+<!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <a href="#home" class="nav-brand">
+          <span class="brand-dot"></span>
+          <span>Portofolio<span class="brand-accent">.id</span></span>
+        </a>
+        <p>
+          Disusun untuk memenuhi <strong>Tugas Akhir Sumatif (UAS) Mata Kuliah Kewarganegaraan</strong> • Pradita University.
+        </p>
+      </div>
+      <div class="footer-right">
+        <p class="copyright">&copy; <span id="current-year"></span> • Dibangun dengan HTML, CSS & JavaScript</p>
+      </div>
+    </div>
+
+    <!-- TEMPAT 1 LINK SIMPLE DI PALING BAWAH -->
+    <div class="container footer-link-bar">
+      <a href="https://github.com/felixtheodore/sensor-belakang-truck." target="_blank" rel="noopener noreferrer" class="simple-footer-link">
+        <span>🔗 Kunjungi Tautan / GitHub Saya</span>
+        <svg xmlns="https://kelompokkewarganegaraan1.blogspot.com/" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- MODAL LIGHTBOX UNTUK SERTIFIKAT -->
+  <div class="modal-backdrop" id="cert-modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="modal-close" aria-label="Tutup Pratinjau">&times;</button>
+      <div class="modal-media" id="modal-media"></div>
+      <div class="modal-info">
+        <span class="modal-issuer" id="modal-issuer"></span>
+        <h3 id="modal-title"></h3>
+        <p id="modal-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
